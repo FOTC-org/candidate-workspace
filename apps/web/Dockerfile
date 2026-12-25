@@ -1,5 +1,6 @@
 FROM node:26-alpine AS base
-RUN npm install -g pnpm@12.16.1
+COPY package.json /tmp/root-package.json
+RUN npm install -g "$(node -p "require('/tmp/root-package.json').packageManager.split('+')[0]")"
 
 FROM base AS deps
 WORKDIR /app
